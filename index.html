@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tap Rush</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Poppins", sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+}
+
+.game-card{
+width:90%;
+max-width:380px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+color:white;
+}
+
+h1{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+font-size:18px;
+}
+
+.tap-btn{
+width:100%;
+padding:20px;
+font-size:22px;
+border:none;
+border-radius:12px;
+background:white;
+color:#2575fc;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+.tap-btn:active{
+transform:scale(0.95);
+}
+
+.start-btn{
+margin-top:15px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#00e676;
+color:black;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.start-btn:hover{
+opacity:0.9;
+}
+
+.footer{
+margin-top:15px;
+font-size:12px;
+opacity:0.8;
+}
+
+@media(max-width:500px){
+h1{
+font-size:24px;
+}
+
+.tap-btn{
+font-size:20px;
+padding:18px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game-card">
+
+<h1>⚡ Tap Rush</h1>
+
+<div class="stats">
+<div id="score">Score: 0</div>
+<div id="time">Time: 10</div>
+</div>
+
+<button class="tap-btn" id="tap">TAP FAST</button>
+
+<button class="start-btn" id="start">Start Game</button>
+
+<div class="footer">
+Fastest fingers win 🚀
+</div>
+
+</div>
+
+<script>
+
+let score = 0
+let time = 10
+let running = false
+let timer
+
+const scoreEl = document.getElementById("score")
+const timeEl = document.getElementById("time")
+const tapBtn = document.getElementById("tap")
+const startBtn = document.getElementById("start")
+
+tapBtn.onclick = () => {
+if(running){
+score++
+scoreEl.innerText = "Score: " + score
+}
+}
+
+startBtn.onclick = () => {
+
+score = 0
+time = 10
+running = true
+
+scoreEl.innerText = "Score: 0"
+timeEl.innerText = "Time: 10"
+
+clearInterval(timer)
+
+timer = setInterval(()=>{
+
+time--
+timeEl.innerText = "Time: " + time
+
+if(time<=0){
+running = false
+clearInterval(timer)
+alert("Game Over! Your score: " + score)
+}
+
+},1000)
+
+}
+
+</script>
+
+</body>
+</html>
